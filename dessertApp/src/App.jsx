@@ -2,6 +2,13 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import Header from './components/Header'
+import DessertCard from './components/DessertCard'
+import { desserts } from './components/data'
+import { CartHead } from './components/CartHead'
+import CartItem from './components/CartItem'
+import { cart } from "./components/cart"
+import CartFoot from './components/CartFoot'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -9,25 +16,34 @@ function App() {
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+        <Header />
+
+        <div className="p-4 gap-4 grid grid-cols-3">
+          <div className='col-span-2 gap-4 grid grid-cols-3'>
+            {desserts.map((item) => (
+              <DessertCard
+                key = {item.id}
+                desertImg = {item.image}
+                desertShort = {item.short}
+                desertName = {item.name}
+                desertPrice = {item.price}
+              />
+            ))}
+          </div>
+          <div className='group col-span-1 shadow-2xl p-4 rounded-2xl'>
+            <CartHead />
+            {cart.map((desert) => (
+              <CartItem key={desert.id}
+                desertName = {desert.desertName}
+                desertQ = {desert.desertQ}
+                desertPrice = {desert.desertPrice}
+                desertTotal = {desert.desertTotal}
+              />
+            ))}
+          <CartFoot />
+          </div>
+        </div>
+      </div> 
     </>
   )
 }
